@@ -22,9 +22,6 @@ final class AlientoAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         AlientoAppDelegate.instance = self
 
-        #if DEBUG
-        UserDefaults.standard.set(false, forKey: Keys.appHasBeenOpened)
-        #endif
         let appHasBeenOpened = UserDefaults.standard.bool(forKey: Keys.appHasBeenOpened)
         if !appHasBeenOpened {
             UserDefaults.standard.setValue(true, forKey: Keys.appHasBeenOpened)

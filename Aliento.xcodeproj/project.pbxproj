@@ -30,7 +30,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		1A82C3782CF0390C00803397 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		1AA1344F2CEFBECC00D0E28C /* Aliento.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aliento.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AA134602CEFBED000D0E28C /* AlientoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlientoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1AA1346A2CEFBED000D0E28C /* AlientoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlientoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -100,7 +99,6 @@
 		1AA134462CEFBECC00D0E28C = {
 			isa = PBXGroup;
 			children = (
-				1A82C3782CF0390C00803397 /* .gitignore */,
 				1AC0F1002F00000100000000 /* Config */,
 				1AA134512CEFBECC00D0E28C /* Aliento */,
 				1AA134632CEFBED000D0E28C /* AlientoTests */,

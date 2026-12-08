@@ -44,9 +44,6 @@ struct SettingView: View {
         .frame(width: 320)
         .onAppear {
             checkPermission()
-            #if DEBUG
-            welcomeHasShown = false
-            #endif
             if !welcomeHasShown {
                 showWelcome = true
                 welcomeHasShown = true
