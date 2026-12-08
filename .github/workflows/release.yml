@@ -1,0 +1,239 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bump patch version and build number
+        id: version
+        run: |
+          python3 - <<'PY'
+          import os, re
+
+          pbx_path = "Aliento.xcodeproj/project.pbxproj"
+          with open(pbx_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          app_versions = re.findall(
+              r"MARKETING_VERSION = (\d+\.\d+\.\d+);\s*\n\s*PRODUCT_BUNDLE_IDENTIFIER = com\.asiafu\.Aliento;",
+              content,
+          )
+          if not app_versions:
+              raise SystemExit("Could not find Aliento MARKETING_VERSION in project.pbxproj")
+
+          major, minor, patch = (int(x) for x in app_versions[0].split("."))
+          new_version = f"{major}.{minor}.{patch + 1}"
+
+          build_numbers = re.findall(r"CURRENT_PROJECT_VERSION = (\d+);", content)
+          if not build_numbers:
+              raise SystemExit("Could not find CURRENT_PROJECT_VERSION in project.pbxproj")
+
+          new_build = max(int(x) for x in build_numbers) + 1
+
+          content = re.sub(
+              r"(MARKETING_VERSION = )\d+\.\d+\.\d+(;\s*\n\s*PRODUCT_BUNDLE_IDENTIFIER = com\.asiafu\.Aliento;)",
+              rf"\g<1>{new_version}\2",
+              content,
+          )
+          content = re.sub(
+              r"(CURRENT_PROJECT_VERSION = )\d+(;)",
+              rf"\g<1>{new_build}\2",
+              content,
+          )
+
+          with open(pbx_path, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"version={new_version}\n")
+              out.write(f"build={new_build}\n")
+              out.write(f"tag=v{new_version}\n")
+
+          print(f"Bumped version to {new_version} ({new_build})")
+          PY
+
+      - name: Import signing certificate and provisioning profile
+        id: signing
+        env:
+          DEVELOPER_ID_CERT_P12: ${{ secrets.DEVELOPER_ID_CERT_P12 }}
+          DEVELOPER_ID_CERT_PASSWORD: ${{ secrets.DEVELOPER_ID_CERT_PASSWORD }}
+          PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+
+          KEYCHAIN_PATH="${RUNNER_TEMP}/app-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 32)"
+          CERT_PATH="${RUNNER_TEMP}/certificate.p12"
+          PROFILE_TMP="${RUNNER_TEMP}/profile.provisionprofile"
+          PROFILE_PLIST="${RUNNER_TEMP}/profile.plist"
+
+          echo "${DEVELOPER_ID_CERT_P12}" | base64 --decode > "${CERT_PATH}"
+          echo "${PROVISIONING_PROFILE_BASE64}" | base64 --decode > "${PROFILE_TMP}"
+
+          security create-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
+          security set-keychain-settings -lut 21600 "${KEYCHAIN_PATH}"
+          security unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
+          security import "${CERT_PATH}" -P "${DEVELOPER_ID_CERT_PASSWORD}" -A -t cert -f pkcs12 -k "${KEYCHAIN_PATH}"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -k "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
+          security list-keychain -d user -s "${KEYCHAIN_PATH}" login.keychain-db
+
+          security cms -D -i "${PROFILE_TMP}" > "${PROFILE_PLIST}"
+          PROFILE_UUID="$(/usr/libexec/PlistBuddy -c 'Print :UUID' "${PROFILE_PLIST}")"
+          PROFILE_NAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' "${PROFILE_PLIST}")"
+
+          PROFILES_DIR="${HOME}/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "${PROFILES_DIR}"
+          cp "${PROFILE_TMP}" "${PROFILES_DIR}/${PROFILE_UUID}.provisionprofile"
+
+          cat > Config/Local.Release.xcconfig <<XCCONFIG
+          CODE_SIGN_STYLE = Manual
+          CODE_SIGN_IDENTITY[sdk=macosx*] = Developer ID Application
+          DEVELOPMENT_TEAM[sdk=macosx*] = ${APPLE_TEAM_ID}
+          PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*] = ${PROFILE_NAME}
+          XCCONFIG
+
+          echo "profile_name=${PROFILE_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "keychain_path=${KEYCHAIN_PATH}" >> "${GITHUB_OUTPUT}"
+
+      - name: Archive and export app
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          PROFILE_NAME: ${{ steps.signing.outputs.profile_name }}
+        run: |
+          set -euo pipefail
+
+          xcodebuild \
+            -project Aliento.xcodeproj \
+            -scheme Aliento \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            -archivePath build/Aliento.xcarchive \
+            archive
+
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>developer-id</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>teamID</key>
+            <string>${APPLE_TEAM_ID}</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.asiafu.Aliento</key>
+              <string>${PROFILE_NAME}</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+
+          xcodebuild \
+            -exportArchive \
+            -archivePath build/Aliento.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export
+
+      - name: Notarize, staple, and package
+        env:
+          NOTARY_KEY_BASE64: ${{ secrets.NOTARY_KEY_BASE64 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          NOTARY_KEY_PATH="${RUNNER_TEMP}/AuthKey.p8"
+          echo "${NOTARY_KEY_BASE64}" | base64 --decode > "${NOTARY_KEY_PATH}"
+
+          ditto -c -k --sequesterRsrc --keepParent build/export/Aliento.app build/Aliento-notarize.zip
+
+          xcrun notarytool submit build/Aliento-notarize.zip \
+            --key "${NOTARY_KEY_PATH}" \
+            --key-id "${NOTARY_KEY_ID}" \
+            --issuer "${NOTARY_ISSUER_ID}" \
+            --wait
+
+          rm -f "${NOTARY_KEY_PATH}"
+
+          xcrun stapler staple build/export/Aliento.app
+
+          mkdir -p build/release
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/export/Aliento.app \
+            "build/release/Aliento-${VERSION}.zip"
+
+      - name: Generate Sparkle appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          GENERATE_APPCAST="build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast"
+          chmod +x "${GENERATE_APPCAST}"
+
+          printf '%s' "${SPARKLE_PRIVATE_KEY}" | "${GENERATE_APPCAST}" \
+            --ed-key-file - \
+            --download-url-prefix "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/" \
+            --full-release-notes-url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" \
+            --link "https://github.com/${GITHUB_REPOSITORY}" \
+            -o build/release/appcast.xml \
+            build/release
+
+      - name: Commit version bump and push
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD: ${{ steps.version.outputs.build }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Aliento.xcodeproj/project.pbxproj
+          git commit -m "chore: release v${VERSION} (${BUILD}) [skip ci]"
+          git push origin HEAD:main
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          gh release create "${TAG}" \
+            "build/release/Aliento-${VERSION}.zip" \
+            "build/release/appcast.xml" \
+            --title "${TAG}" \
+            --generate-notes \
+            --latest
+
+      - name: Clean up signing artifacts
+        if: always()
+        run: |
+          security delete-keychain "${{ steps.signing.outputs.keychain_path }}" 2>/dev/null || true
+          rm -f Config/Local.Release.xcconfig "${RUNNER_TEMP}/certificate.p12" "${RUNNER_TEMP}/AuthKey.p8"
