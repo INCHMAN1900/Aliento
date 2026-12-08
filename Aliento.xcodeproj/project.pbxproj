@@ -1,0 +1,661 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A525BF72CFA3C6E002F328B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 1A525BF62CFA3C6E002F328B /* Sparkle */; };
+		1AB3C76F2EA1841200160F68 /* LaunchAtLogin in Frameworks */ = {isa = PBXBuildFile; productRef = 1AB3C76E2EA1841200160F68 /* LaunchAtLogin */; };
+		1AC0C56F2CEFC497001F1BEB /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = 1AC0C56E2CEFC497001F1BEB /* KeyboardShortcuts */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1AA134612CEFBED000D0E28C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1AA134472CEFBECC00D0E28C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1AA1344E2CEFBECC00D0E28C;
+			remoteInfo = Aliento;
+		};
+		1AA1346B2CEFBED000D0E28C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1AA134472CEFBECC00D0E28C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1AA1344E2CEFBECC00D0E28C;
+			remoteInfo = Aliento;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1A82C3782CF0390C00803397 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		1AA1344F2CEFBECC00D0E28C /* Aliento.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aliento.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1AA134602CEFBED000D0E28C /* AlientoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlientoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1AA1346A2CEFBED000D0E28C /* AlientoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AlientoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1AC0F1012F00000100000001 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		1AC0F1022F00000100000002 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1AC0C5712CEFCC2B001F1BEB /* Exceptions for "Aliento" folder in "Aliento" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1AA1344E2CEFBECC00D0E28C /* Aliento */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		1AA134512CEFBECC00D0E28C /* Aliento */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1AC0C5712CEFCC2B001F1BEB /* Exceptions for "Aliento" folder in "Aliento" target */,
+			);
+			path = Aliento;
+			sourceTree = "<group>";
+		};
+		1AA134632CEFBED000D0E28C /* AlientoTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AlientoTests;
+			sourceTree = "<group>";
+		};
+		1AA1346D2CEFBED000D0E28C /* AlientoUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AlientoUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1AA1344C2CEFBECC00D0E28C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AB3C76F2EA1841200160F68 /* LaunchAtLogin in Frameworks */,
+				1A525BF72CFA3C6E002F328B /* Sparkle in Frameworks */,
+				1AC0C56F2CEFC497001F1BEB /* KeyboardShortcuts in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA1345D2CEFBED000D0E28C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA134672CEFBED000D0E28C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1AA134462CEFBECC00D0E28C = {
+			isa = PBXGroup;
+			children = (
+				1A82C3782CF0390C00803397 /* .gitignore */,
+				1AC0F1002F00000100000000 /* Config */,
+				1AA134512CEFBECC00D0E28C /* Aliento */,
+				1AA134632CEFBED000D0E28C /* AlientoTests */,
+				1AA1346D2CEFBED000D0E28C /* AlientoUITests */,
+				1AA134502CEFBECC00D0E28C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1AA134502CEFBECC00D0E28C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1AA1344F2CEFBECC00D0E28C /* Aliento.app */,
+				1AA134602CEFBED000D0E28C /* AlientoTests.xctest */,
+				1AA1346A2CEFBED000D0E28C /* AlientoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1AC0F1002F00000100000000 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1AC0F1012F00000100000001 /* Debug.xcconfig */,
+				1AC0F1022F00000100000002 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1AA1344E2CEFBECC00D0E28C /* Aliento */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AA134742CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "Aliento" */;
+			buildPhases = (
+				1AA1344B2CEFBECC00D0E28C /* Sources */,
+				1AA1344C2CEFBECC00D0E28C /* Frameworks */,
+				1AA1344D2CEFBECC00D0E28C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1AA134512CEFBECC00D0E28C /* Aliento */,
+			);
+			name = Aliento;
+			packageProductDependencies = (
+				1AC0C56E2CEFC497001F1BEB /* KeyboardShortcuts */,
+				1A525BF62CFA3C6E002F328B /* Sparkle */,
+				1AB3C76E2EA1841200160F68 /* LaunchAtLogin */,
+			);
+			productName = Aliento;
+			productReference = 1AA1344F2CEFBECC00D0E28C /* Aliento.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1AA1345F2CEFBED000D0E28C /* AlientoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AA134772CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "AlientoTests" */;
+			buildPhases = (
+				1AA1345C2CEFBED000D0E28C /* Sources */,
+				1AA1345D2CEFBED000D0E28C /* Frameworks */,
+				1AA1345E2CEFBED000D0E28C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1AA134622CEFBED000D0E28C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1AA134632CEFBED000D0E28C /* AlientoTests */,
+			);
+			name = AlientoTests;
+			packageProductDependencies = (
+			);
+			productName = AlientoTests;
+			productReference = 1AA134602CEFBED000D0E28C /* AlientoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1AA134692CEFBED000D0E28C /* AlientoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AA1347A2CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "AlientoUITests" */;
+			buildPhases = (
+				1AA134662CEFBED000D0E28C /* Sources */,
+				1AA134672CEFBED000D0E28C /* Frameworks */,
+				1AA134682CEFBED000D0E28C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1AA1346C2CEFBED000D0E28C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1AA1346D2CEFBED000D0E28C /* AlientoUITests */,
+			);
+			name = AlientoUITests;
+			packageProductDependencies = (
+			);
+			productName = AlientoUITests;
+			productReference = 1AA1346A2CEFBED000D0E28C /* AlientoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1AA134472CEFBECC00D0E28C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					1AA1344E2CEFBECC00D0E28C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					1AA1345F2CEFBED000D0E28C = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 1AA1344E2CEFBECC00D0E28C;
+					};
+					1AA134692CEFBED000D0E28C = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 1AA1344E2CEFBECC00D0E28C;
+					};
+				};
+			};
+			buildConfigurationList = 1AA1344A2CEFBECC00D0E28C /* Build configuration list for PBXProject "Aliento" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1AA134462CEFBECC00D0E28C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1AC0C56D2CEFC497001F1BEB /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				1A525BF52CFA3C6E002F328B /* XCRemoteSwiftPackageReference "Sparkle" */,
+				1AB3C76D2EA1841200160F68 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1AA134502CEFBECC00D0E28C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1AA1344E2CEFBECC00D0E28C /* Aliento */,
+				1AA1345F2CEFBED000D0E28C /* AlientoTests */,
+				1AA134692CEFBED000D0E28C /* AlientoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1AA1344D2CEFBECC00D0E28C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA1345E2CEFBED000D0E28C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA134682CEFBED000D0E28C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1AA1344B2CEFBECC00D0E28C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA1345C2CEFBED000D0E28C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1AA134662CEFBED000D0E28C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1AA134622CEFBED000D0E28C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1AA1344E2CEFBECC00D0E28C /* Aliento */;
+			targetProxy = 1AA134612CEFBED000D0E28C /* PBXContainerItemProxy */;
+		};
+		1AA1346C2CEFBED000D0E28C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1AA1344E2CEFBECC00D0E28C /* Aliento */;
+			targetProxy = 1AA1346B2CEFBED000D0E28C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1AA134722CEFBED000D0E28C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1AA134732CEFBED000D0E28C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		1AA134752CEFBED000D0E28C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AC0F1012F00000100000001 /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Aliento/Aliento.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"Aliento/Preview Content\"";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Aliento/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Aliento;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.13;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.Aliento;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1AA134762CEFBED000D0E28C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AC0F1022F00000100000002 /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Aliento/Aliento.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"Aliento/Preview Content\"";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Aliento/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Aliento;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.13;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.Aliento;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1AA134782CEFBED000D0E28C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.AlientoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aliento.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aliento";
+			};
+			name = Debug;
+		};
+		1AA134792CEFBED000D0E28C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.AlientoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aliento.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aliento";
+			};
+			name = Release;
+		};
+		1AA1347B2CEFBED000D0E28C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.AlientoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = Aliento;
+			};
+			name = Debug;
+		};
+		1AA1347C2CEFBED000D0E28C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 21;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.asiafu.AlientoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = Aliento;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1AA1344A2CEFBECC00D0E28C /* Build configuration list for PBXProject "Aliento" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AA134722CEFBED000D0E28C /* Debug */,
+				1AA134732CEFBED000D0E28C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1AA134742CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "Aliento" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AA134752CEFBED000D0E28C /* Debug */,
+				1AA134762CEFBED000D0E28C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1AA134772CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "AlientoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AA134782CEFBED000D0E28C /* Debug */,
+				1AA134792CEFBED000D0E28C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1AA1347A2CEFBED000D0E28C /* Build configuration list for PBXNativeTarget "AlientoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AA1347B2CEFBED000D0E28C /* Debug */,
+				1AA1347C2CEFBED000D0E28C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1A525BF52CFA3C6E002F328B /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.4;
+			};
+		};
+		1AB3C76D2EA1841200160F68 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/LaunchAtLogin-Modern";
+			requirement = {
+				kind = revision;
+				revision = a04ec1c363be3627734f6dad757d82f5d4fa8fcc;
+			};
+		};
+		1AC0C56D2CEFC497001F1BEB /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A525BF62CFA3C6E002F328B /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A525BF52CFA3C6E002F328B /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		1AB3C76E2EA1841200160F68 /* LaunchAtLogin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AB3C76D2EA1841200160F68 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */;
+			productName = LaunchAtLogin;
+		};
+		1AC0C56E2CEFC497001F1BEB /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AC0C56D2CEFC497001F1BEB /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1AA134472CEFBECC00D0E28C /* Project object */;
+}
